@@ -1,0 +1,46 @@
+@page "/products/edit/{Id:int}"
+
+<h3>Edit Product</h3>
+
+@if (EditableProduct is null)
+{
+    <p>Product not found.</p>
+}
+else
+{
+    <EditForm Model="EditableProduct" OnValidSubmit="HandleEdit">
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <InputText class="form-control" @bind-Value="EditableProduct.Name" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Price</label>
+            <InputNumber class="form-control" @bind-Value="EditableProduct.Price" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Image Url</label>
+            <InputText class="form-control" @bind-Value="EditableProduct.ImageUrl" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+            <InputSelect class="form-select" @bind-Value="EditableProduct.CategoryId">
+                <option value="0">Select Category</option>
+                @foreach (var category in Categories)
+                {
+                    <option value="@category.Id">@category.Name</option>
+                }
+            </InputSelect>
+        </div>
+
+        <button type="submit" class="btn btn-primary me-2">Save</button>
+        <a href="/products" class="btn btn-secondary">Cancel</a>
+    </EditForm>
+
+    @if (!string.IsNullOrWhiteSpace(StatusMessage))
+    {
+        <div class="alert alert-info mt-3">@StatusMessage</div>
+    }
+}

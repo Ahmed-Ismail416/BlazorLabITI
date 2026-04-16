@@ -1,0 +1,38 @@
+@page "/products"
+@page "/products/allproduct"
+
+<h3>All Products</h3>
+
+@if (Products.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Products)
+            {
+                <tr>
+                    <td>@product.Id</td>
+                    <td>@product.Name</td>
+                    <td>@product.Price</td>
+                    <td>@GetCategoryName(product.CategoryId)</td>
+                    <td>
+                        <a class="btn btn-sm btn-info me-2" href="@($"/products/details/{product.Id}")">Details</a>
+                        <a class="btn btn-sm btn-warning" href="@($"/products/edit/{product.Id}")">Edit</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No products found.</p>
+}

@@ -1,0 +1,20 @@
+@page "/products/details/{Id:int}"
+
+<h3>Product Details</h3>
+
+@if (SelectedProduct is null)
+{
+    <p>Product not found.</p>
+}
+else
+{
+    <div class="card" style="max-width: 28rem;">
+        <img src="@SelectedProduct.ImageUrl" class="card-img-top" alt="@SelectedProduct.Name" />
+        <div class="card-body">
+            <h5 class="card-title">@SelectedProduct.Name</h5>
+            <p class="card-text"><strong>Price:</strong> @SelectedProduct.Price</p>
+            <p class="card-text"><strong>Category:</strong> @CategoryName</p>
+            <a class="btn btn-secondary" href="/products">Back</a>
+        </div>
+    </div>
+}
